@@ -1,0 +1,12 @@
+transformers
+peft
+accelerate
+numpy
+pandas
+PyYAML
+tqdm
+torchmetrics
+streamlit
+
+# 请根据你的 CUDA 版本从 PyTorch 官网获取正确的安装命令
+# torch

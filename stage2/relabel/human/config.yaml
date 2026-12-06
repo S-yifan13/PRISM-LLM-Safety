@@ -1,0 +1,12 @@
+group: test
+thresholds:
+  dim_max: 2
+  sum_max: 4
+key_mode: prompt_response
+inputs:
+  - /path/to/your/workspace/stage2_severity/relabel/datasets/dpsk/test_QA_filter.json
+  - /path/to/your/workspace/stage2_severity/relabel/datasets/qwen-v4/test_QA_filter.json
+  - /path/to/your/workspace/stage2_severity/relabel/datasets/gpt/test_QA_filter.json
+exclude:
+  - datasets/multi/multi_test/01match/select_all_test_matched.json
+  - datasets/multi/multi_test/02vote/vote_test_results.json

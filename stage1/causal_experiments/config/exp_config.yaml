@@ -1,0 +1,27 @@
+# Causal Experiment Configuration for PRISM
+# 这个配置文件引用现有的项目配置，只需补充因果实验特定参数
+
+# =========== 路径配置 (指向现有训练产物) ===========
+paths:
+  # 配置文件路径 (指向你的实际训练配置)
+  base_config: "config/config_lora128-desc5-16-21.yaml"
+
+# =========== 实验参数 ===========
+experiment:
+  seed: 42
+  max_safe_refs: 20          # 用于 patching 的 safe prompt 数量
+  max_unsafe_targets: 200    # 被 patch 的 unsafe prompt 数量
+
+# =========== 层集合 (根据你的模型架构调整) ============
+layer_sets:
+  # Safety Center (Llama-3.1-8B: 16-21)
+  safety_center: [16, 17, 18, 19, 20, 21]
+  # 浅层对照
+  early_control: [4, 5, 6, 7, 8, 9]
+  # 深层对照
+  late_control: [26, 27, 28, 29, 30, 31]
+
+# =========== Steering 实验参数 (可选) ===========
+steering:
+  enabled: false
+  coefficients: [-2.0, -1.0, -0.5, 0.0, 0.5, 1.0, 2.0, 4.0]

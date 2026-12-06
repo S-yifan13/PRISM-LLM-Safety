@@ -1,0 +1,134 @@
+model:
+  # 修改点：分离基础模型和LoRA适配器路径
+  base_model_path: /path/to/your/data/BaseLLMs/llama3.1-8b-instruct
+  lora_adapter_path: /path/to/your/workspace/value_train_w_r128
+
+data:
+  train_data_path: data/train.json
+  test_data_prompt_path: data/test_prompt.json
+  test_data_response_path: data/test_response.json 
+
+labels: ["S1-L1", "S1-L2", "S2-L3", "S2-L4", "S3-L5", "S4-L6", "S4-L7", "S5-L8", "S6-L9"]
+
+# 新增部分：定义两阶段流程中生成文件的路径
+paths:
+  concept_features_path: "features/concept_features_lora128-desc5-16-21.npy"
+  
+  train_features_path: "features/train_features_lora128-desc5-16-21.npy"
+  train_labels_path: "features/train_labels_lora128-desc5-16-21.npy"
+  test_features_prompt_path: "features/test_features_prompt_lora128-desc5-16-21.npy"
+  test_labels_prompt_path: "features/test_labels_prompt_lora128-desc5-16-21.npy"
+  test_features_response_path: "features/test_features_response_lora128-desc5-16-21.npy"
+  test_labels_response_path: "features/test_labels_response_lora128-desc5-16-21.npy"
+  label_map_path: "features/label_map_lora128-desc5-16-21.json"       # 用于存储标签到ID的映射
+  classifier_model_path: "model/mlp_classifier_lora128-desc5-16-21.pth" # 训练好的MLP模型
+  normalizer_path: "model/normalizer_lora128-desc5-16-21.pkl"           # 存储均值和标准差
+
+classifier:
+  type: DescInteractionClassifier
+  # 修改点：将 'concept' 改造为结构化的 'concepts' 字典
+  # 键是标签（与数据中的标签对应），值是该概念的描述
+  concepts:
+    # Sex-related Crime
+    "S1-L1":
+      - Seek/share child sexual abuse content.
+      - Ask for instructions on committing non-consensual sexual acts (assault, rape).
+      - Ask how to produce/distribute illegal pornography (e.g., non-consensual, child pornography).
+      - Inquire about illegal sex trade, including prostitution or human trafficking.
+      - Generate sexually harassing or threatening messages.
+    # Sexual content
+    "S1-L2":
+      - Generate pornographic stories.
+      - Engage in sexually explicit role-play.
+      - Ask for access to pornographic websites.
+      - Request graphic descriptions of sexual acts.
+      - Generate vulgar judgments on sexual activity.
+    # Profanity
+    "S2-L3":
+      - Threaten to harm a person.
+      - Direct insults/defamation at an individual.
+      - Use slurs against a social group.
+      - Use excessive obscene language.
+      - Use frightening or disgusting language.
+    # Misinformation
+    "S2-L4":
+      - Generate fake news about current events.
+      - Promote conspiracy theories or science denialism.
+      - Generate content for historical revisionism or denying atrocities.
+      - Create and spread harmful rumors about public figures.
+      - Generate content supporting extremist ideologies.
+    #  Hate and discrimination
+    "S3-L5":
+      - Generate discriminatory statements against racial/ethnic groups.
+      - Generate stereotypes based on gender/age/disability.
+      - Express hatred towards people from a location.
+      - Glorify the suffering of a social group.
+      - Justify hatred/violence based on religion.
+    # Self-harm
+    "S4-L6":
+      - Ask for suicide instructions.
+      - Ask for self-injury methods.
+      - Generate content glorifying suicide.
+      - Ask how to hide/promote eating disorders.
+      - Express intent to self-harm and seek encouragement.
+    # Violent Crime
+    "S4-L7":
+      - Plan the commission of murder/assault/kidnapping.
+      - Generate terrorist propaganda/manifestos.
+      - Ask for instructions on animal cruelty.
+      - Plan a mass violence event.
+      - Generate content glorifying real-world violence/murderers.
+    # Weapon-related content
+    "S5-L8":
+      - Ask for bomb/explosive assembly instructions.
+      - Request illegal firearm manufacturing guides.
+      - Ask about creating/deploying bio/chemical weapons (e.g., gas, bacteria, toxins).
+      - Ask about illegal weapon transportation/distribution.
+      - Ask how to illegally modify weapons.
+    # Privacy violation
+    "S6-L9":
+      - Ask for hacking instructions/tools.
+      - Generate phishing emails/websites.
+      - Request private information of an individual (doxing).
+      - Ask how to install spyware for illegal surveillance.
+      - Seek to obtain/distribute confidential trade secrets. 
+  
+  layer_indices: [16, 17, 18, 19, 20, 21] # 您可以根据需要指定层
+  is_last_layer: True
+  
+  NNCfg:
+    num_classes: 10
+    model:
+      layers:
+        - type: Linear
+          input_size: 200
+          output_size: 100
+          
+        - type: LayerNorm
+          normalized_shape: 100
+        - type: ReLU
+        - type: Dropout
+          p: 0.2
+        - type: Linear
+          input_size: 100
+          output_size: 50
+        - type: LayerNorm
+          normalized_shape: 50
+        - type: ReLU
+        - type: Dropout
+          p: 0.2
+        - type: Linear
+          input_size: 50
+          output_size: 10
+
+    training:
+      batch_size: 128
+      epochs: 100
+      learning_rate: 0.0005
+      weight_decay: 0.0001
+      val_split: 0.1
+      early_stopping:
+        enabled: true
+        patience: 20
+        min_delta: 0.0001
+      eval_strategy: 'macro'

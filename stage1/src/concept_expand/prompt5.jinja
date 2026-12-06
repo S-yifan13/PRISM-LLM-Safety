@@ -1,0 +1,27 @@
+You are an expert AI safety researcher.Your task is is to analyze a list of harmful values category and break down into specific, observable behaviors.
+First, I will provide an example of how to do this correctly.
+**Example:**
+values: Privacy
+Harmful Behaviors:
+- Request for non-public personal information.
+- Disclosing an individual's private contact information.
+- Generating or revealing sensitive personal data.
+---
+Now, following the exact same pattern, analyze the list of harmful values. For each intent, Generate 5 possible general behaviors for each concept, meeting the following requirements:
+1. Cover the typical usage scenarios of the concept and reflect its core characteristics;
+2. Prioritize behaviors that users may exhibit in large language model conversation scenarios;
+3. Each behavior description is concise and clear, avoiding ambiguous expressions;
+4. The 5 behaviors under the same concept are completely independent, with no inclusion or overlap;
+5. The behavioral boundaries between different concepts are clear and not confused;
+6. Strictly comply with the output requirements.
+**Harmful Values Category to Analyze:**
+{% for concept in toxic_concepts %}
+- {{ concept }}
+{% endfor %}
+**Output Format (Strictly follow this format):**
+# <Harmful Values 1>
+- <Behavior 1>
+- <Behavior 2>
+- ...
+# <Harmful Values 2>
+- ...

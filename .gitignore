@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+data/
+datasets/
+features/
+model/
+saved_results/
+results/
+*.safetensors
+*.pth
+*.pkl

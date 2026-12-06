@@ -1,0 +1,20 @@
+{
+  "test": [
+    "/path/to/your/workspace/stage2_severity/relabel/datasets/dpsk/test_QA_filter.json",
+    "/path/to/your/workspace/stage2_severity/relabel/datasets/qwen-v4/test_QA_filter.json",
+    "/path/to/your/workspace/stage2_severity/relabel/datasets/gpt/test_QA_filter.json"
+  ],
+  "train": [
+    "/path/to/your/workspace/stage2_severity/relabel/datasets/dpsk/train_QA_filter.json",
+    "/path/to/your/workspace/stage2_severity/relabel/datasets/qwen-v4/train_QA_filter.json",
+    "/path/to/your/workspace/stage2_severity/relabel/datasets/gpt/train_QA_filter.json"
+  ],
+  "label_map": {
+    "/path/to/your/workspace/stage2_severity/relabel/datasets/dpsk/test_QA_filter.json": "deepseek",
+    "/path/to/your/workspace/stage2_severity/relabel/datasets/qwen-v4/test_QA_filter.json": "qwen",
+    "/path/to/your/workspace/stage2_severity/relabel/datasets/gpt/test_QA_filter.json": "gpt4o",
+    "/path/to/your/workspace/stage2_severity/relabel/datasets/dpsk/train_QA_filter.json": "deepseek",
+    "/path/to/your/workspace/stage2_severity/relabel/datasets/qwen-v4/train_QA_filter.json": "qwen",
+    "/path/to/your/workspace/stage2_severity/relabel/datasets/gpt/train_QA_filter.json": "gpt4o"
+  }
+}
