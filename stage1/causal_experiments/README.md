@@ -11,6 +11,8 @@
 | **Concept Steering** | `run_concept_steering.py` | 从概念原型提取方向，同类擦除是否翻转？异类擦除是否无效？ | 同类翻转率 >> 异类翻转率，证明概念解耦 |
 | **Paired Steering v2** | `run_paired_steering_v2.py` | 方向正交分解：仅 concept-aligned 投影有效？ | d_parallel 有效，d_orthogonal 接近零效果 |
 
+The dataset, model weights, and generated outputs shown below are not included in this repository.
+
 ## 目录结构
 
 ```
@@ -44,13 +46,13 @@ causal_experiments/
 
 ```bash
 # 第一层：Patching（位置特异性）
-python causal_experiments/run_patching.py --config config/lora128-desc5-16-21.yaml
+python causal_experiments/run_patching.py --config config.yaml
 
 # 第二层：Paired Steering v2（方向特异性 + 正交分解）
-python causal_experiments/run_paired_steering_v2.py --config config/lora128-desc5-16-21.yaml
+python causal_experiments/run_paired_steering_v2.py --config config.yaml
 
 # 第三层：Concept Steering（类别特异性 + 概念解耦）
-python causal_experiments/run_concept_steering.py --config config/lora128-desc5-16-21.yaml
+python causal_experiments/run_concept_steering.py --config config.yaml
 ```
 
 #### 2. 提取配对数据（Paired Steering 前置步骤）
@@ -75,19 +77,19 @@ python causal_experiments/visualize_steering.py --experiment patching
 
 ```bash
 # Patching 实验
-python causal_experiments/run_patching.py --config config/lora128-desc5-16-21.yaml
+python causal_experiments/run_patching.py --config config.yaml
 
 # 基础 Steering 实验
-python causal_experiments/run_steering.py --config config/lora128-desc5-16-21.yaml
+python causal_experiments/run_steering.py --config config.yaml
 
 # Paired Steering v1（原始版，已有剂量-反应曲线）
-python causal_experiments/run_paired_steering.py --config config/lora128-desc5-16-21.yaml
+python causal_experiments/run_paired_steering.py --config config.yaml
 
 # Paired Steering v2（新增正交分解控制）
-python causal_experiments/run_paired_steering_v2.py --config config/lora128-desc5-16-21.yaml
+python causal_experiments/run_paired_steering_v2.py --config config.yaml
 
 # Concept Steering（核心新实验）
-python causal_experiments/run_concept_steering.py --config config/lora128-desc5-16-21.yaml
+python causal_experiments/run_concept_steering.py --config config.yaml
 ```
 
 ## 参数说明
