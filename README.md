@@ -22,6 +22,12 @@ PRISM (Prototypical Representation for Internal Safety Mapping) has two stages: 
 
 See [Stage I](stage1/README.md) and [Stage II](stage2/README.md) for entry points and required inputs. Replace `/path/to/your/` placeholders in the configurations with local model and dataset paths. `analysis/svd_energy.py` implements Equations (1)–(3), averages the top-32 energy ratios of `v_proj` and `down_proj` per layer, then selects the minimum-mean six-layer window. Stage II uses four 1–5 dimension scores and the deterministic level mapping in Table 1. API-backed concept description generation and optional API-based Stage II evaluation read `OPENAI_API_KEY` from the environment.
 
+## Stage I data
+
+The [Stage I data release](https://github.com/S-yifan13/PRISM-LLM-Safety/releases/tag/stage1-data-v1.0) contains the three ready-to-use JSON files: `train.json`, `test_prompt.json`, and `test_response.json`. Put them in `stage1/data/` to match the default configuration. The archive includes a provenance note and checksums.
+
+The retained Stage I files are derived from the public [BingoGuard training](https://huggingface.co/datasets/fanyin3639/BingoGuardTrain-wo-severity) and [test](https://huggingface.co/datasets/fanyin3639/safety_bingo_testset) data. PRISM filters and maps categories to its nine risk classes and formats each of the 46,517 training prompt–response pairs as two classification records (93,034 records total). The test set contains 784 pairs, represented in separate prompt and response files. The project team manually checked test labels and adjusted 29 categories. These labels were not annotated from scratch. The [reconstruction script](stage1/data_reconstruction/README.md) records the selection and label changes without duplicating the source texts.
+
 The published metrics have not been reproduced from this source snapshot, and the SVD selection has not been rerun with the paper's model and adapter. The Stage II training recipe uses LLaMAFactory. Stage I data can be reconstructed using [these instructions](stage1/data_reconstruction/README.md); Stage II data and model availability will be documented separately.
 
 ## Citation
