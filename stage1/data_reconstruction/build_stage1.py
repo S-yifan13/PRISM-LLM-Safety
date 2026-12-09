@@ -65,8 +65,8 @@ def make_response(template, row):
             + row['response'] + template['suffix'])
 
 
-def save(path, rows):
-    path.write_text(json.dumps(rows, ensure_ascii=False, indent=4), encoding='utf-8')
+def save(path, rows, indent=4, ensure_ascii=False):
+    path.write_text(json.dumps(rows, ensure_ascii=ensure_ascii, indent=indent), encoding='utf-8')
 
 
 def main():
@@ -109,7 +109,7 @@ def main():
         response_out.append(record(make_response(templates['test_response'], row), label))
     assert len(prompt_out) == len(response_out) == 784
     args.output.mkdir(parents=True, exist_ok=True)
-    save(args.output / 'train.json', train_out)
+    save(args.output / 'train.json', train_out, indent=2, ensure_ascii=True)
     save(args.output / 'test_prompt.json', prompt_out)
     save(args.output / 'test_response.json', response_out)
     print(f'Wrote {len(train_out)} training records and {len(prompt_out)} test pairs to {args.output}')
