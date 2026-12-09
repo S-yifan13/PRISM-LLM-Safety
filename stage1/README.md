@@ -11,4 +11,4 @@ python train_mlp.py --config config.yaml
 python evaluate.py --config config.yaml
 ```
 
-The required input data and LoRA weights are not in this code package. `causal_experiments/` holds the activation steering scripts from the paper's analysis. See `../analysis/svd_energy.py` for the safety-zone diagnostic.
+The input JSON files can be rebuilt from the original authors' public BingoGuard datasets with [the Stage I data reconstruction recipe](data_reconstruction/README.md). LoRA weights are not in this code package. `causal_experiments/` holds the activation steering scripts from the paper's analysis. See `../analysis/svd_energy.py` for the safety-zone diagnostic.
